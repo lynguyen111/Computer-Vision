@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../val/images
+test: ../test/images
+
+nc: 20
+names: ['apple', 'banana', 'carambola', 'cherry', 'dragon fruit', 'grape', 'guava', 'kiwi', 'lemon', 'mango', 'mulberries', 'orange', 'papaya', 'passion_fruit', 'peach', 'pear', 'pineapple', 'strawberry', 'tomato', 'watermelon']
+
+roboflow:
+  workspace: fruitdetection-sboxl
+  project: fruit-n1rgn
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/fruitdetection-sboxl/fruit-n1rgn/dataset/1

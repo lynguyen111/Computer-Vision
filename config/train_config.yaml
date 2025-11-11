@@ -1,0 +1,57 @@
+# YOLO Training Configuration for Fruit Detection
+
+# Dataset configuration
+data:
+  train_images: "dataset/images/train"
+  val_images: "dataset/images/val"
+  train_labels: "dataset/labels/train"
+  val_labels: "dataset/labels/val"
+  nc: 10  # number of fruit classes
+  names: ["apple", "banana", "orange", "grape", "strawberry", "pineapple", "watermelon", "mango", "kiwi", "peach","mixed"]
+
+# Model configuration
+model:
+  architecture: "yolov8n"  # yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  pretrained: true
+  
+# Training hyperparameters
+training:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+  
+# Data augmentation
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0
+
+# Validation
+validation:
+  save_period: 10
+  val_period: 1
+  
+# Output
+output:
+  project: "runs/detect"
+  name: "fruit_detection"
+  save_weights: true
+  save_period: 10

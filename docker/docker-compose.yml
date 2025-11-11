@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  fruit-detection:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../dataset:/app/dataset
+      - ../runs:/app/runs
+      - ../results:/app/results
+    environment:
+      - PYTHONPATH=/app
+    command: python src/train.py
+    
+  fruit-inference:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../dataset:/app/dataset
+      - ../runs:/app/runs
+      - ../results:/app/results
+      - ../sample_images:/app/sample_images
+    environment:
+      - PYTHONPATH=/app
+    command: python src/inference.py --model runs/detect/fruit_detection/weights/best.pt --source sample_images --mode batch
+    depends_on:
+      - fruit-detection

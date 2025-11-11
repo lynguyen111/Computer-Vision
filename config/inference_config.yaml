@@ -1,0 +1,39 @@
+# Inference Configuration for YOLO Fruit Detection
+
+# Model settings
+model:
+  weights_path: "runs/detect/fruit_detection/weights/best.pt"
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  max_detections: 1000
+
+# Input settings
+input:
+  image_size: 640
+  batch_size: 1
+  
+# Output settings
+output:
+  save_results: true
+  save_crops: false
+  save_txt: true
+  save_conf: true
+  results_dir: "results"
+  
+# Visualization settings
+visualization:
+  show_labels: true
+  show_confidence: true
+  line_thickness: 2
+  font_size: 12
+  
+# Performance settings
+performance:
+  device: "auto"  # auto, cpu, cuda, mps
+  half_precision: false
+  optimize: false
+
+# Class filtering (empty means all classes)
+classes:
+  include: []  # e.g., [0, 1, 2] for specific classes
+  exclude: []  # e.g., [3, 4] to exclude specific classes
